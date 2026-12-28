@@ -11,7 +11,7 @@ call clear
 jmp newline
 
 clear:
-mov ax, 0x003
+mov ax, 0x0003
 int 0x10
 ret
 
