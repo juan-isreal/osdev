@@ -10,38 +10,24 @@ mov sp, 0x7c00
 call clear
 jmp newline
 
+
 clear:
 mov ax, 0x0003
 int 0x10
 ret
 
-ctrl_c:
-mov si, stop
-call clear
-call print_string
-jmp hang
-
-
-
-backspace:
-cmp dl, 0
-jle io_loop
-mov ah, 0x0e
-mov al, 0x08
-int 0x10
-mov al, 0x20
-int 0x10
-mov al, 0x08
-int 0x10
-dec dl
-jmp io_loop
-
 newline:
-
 mov si, prompt
 call print_string
-mov dl, 0
+mov cl, 0
 jmp io_loop
+
+backspace:
+cmp cl, 0
+jle io_loop
+mov si, bspace
+call print_string
+dec cl
 
 io_loop:
 mov ah, 0x00
@@ -57,9 +43,14 @@ cmp al, 0x7f
 je backspace
 mov ah, 0x0e
 int 0x10
-inc dl
+inc cl
 
 jmp io_loop
+
+ctrl_c:
+mov si, stop
+call clear
+call print_string
 
 hang:
 cli
@@ -81,5 +72,7 @@ ret
 
 prompt db 0x0a, 0x0d, '> ', 0
 stop db 0x0d, 'Stopped CPU', 0
+bspace db 0x08, ' ', 0x08
+
 times 510 - ($ - $$) db 0
 dw 0xAA55
