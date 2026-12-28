@@ -72,7 +72,7 @@ ret
 
 prompt db 0x0a, 0x0d, '> ', 0
 stop db 0x0d, 'Stopped CPU', 0
-bspace db 0x08, ' ', 0x08
+bspace db 0x08, ' ', 0x08, 0
 
 times 510 - ($ - $$) db 0
 dw 0xAA55
